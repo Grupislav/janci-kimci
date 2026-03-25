@@ -1,0 +1,24 @@
+<?php
+// db.php
+    $host = 'md394.wedos.net';
+    $db   = 'd199169_cukrovi'; // DOPLÒTE
+    $user = 'w199169_cukrovi';       // DOPLÒTE
+    $pass = '3JdS9TXD';          // DOPLÒTE
+    $charset = 'utf8mb4';
+
+$dsn = "mysql:host=$host;dbname=$db;charset=$charset";
+$options = [
+    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    PDO::ATTR_EMULATE_PREPARES   => false,
+];
+
+try {
+    $pdo = new PDO($dsn, $user, $pass, $options);
+} catch (\PDOException $e) {
+    // V pøípadì chyby vrátíme JSON s chybou, aby to frontend pobral
+    header('Content-Type: application/json');
+    echo json_encode(['success' => false, 'message' => 'Chyba pøipojení k databázi.']);
+    exit;
+}
+?>
