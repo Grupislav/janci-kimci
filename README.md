@@ -2,6 +2,10 @@
 
 Jednoduchý **PHP** formulář na objednávku kimči, zápis do **MySQL**, notifikace e-mailem a **admin** přehled objednávek.
 
+## Kódování
+
+Soubory udržuj v **UTF-8** (bez BOM). V Cursoru / VS Code zkontroluj v pravém dolním rohu „UTF-8“. Soubor **`db.php`** je v `.gitignore` – při úpravách v editoru se někdy překóduje špatně; pak znovu ulož jako UTF-8 nebo zkopíruj z `db.example.php`.
+
 ## Nasazení
 
 1. Zkopíruj **`db.example.php`** → **`db.php`** a doplň údaje k MySQL, heslo admina, e-maily a případně `From:` pro `mail()`.
