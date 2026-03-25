@@ -1,15 +1,20 @@
 <?php
 // send_order.php
 
-// 1. Načtení konfigurace databáze
-require 'db.php'; 
+require 'db.php';
 
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
+if (defined('JANCI_DEBUG') && JANCI_DEBUG) {
+    ini_set('display_errors', '1');
+    error_reporting(E_ALL);
+}
 
 header('Content-Type: application/json');
 
-$ownerEmail = 'Litovcenkova.jana@seznam.cz,grupislav@gmail.com';
+if (!isset($ownerEmail, $mailFrom, $supportPhone)) {
+    echo json_encode(['success' => false, 'message' => 'Chybí nastavení v db.php (ownerEmail / mailFrom / supportPhone).']);
+    exit;
+}
+
 $response = ['success' => false, 'message' => 'Došlo k neznámé chybě.'];
 
 try {
@@ -166,7 +171,7 @@ try {
 
     $headers = "MIME-Version: 1.0\r\n";
     $headers .= "Content-type:text/html;charset=UTF-8\r\n";
-    $headers .= "From: Kimči objednávky <info@tomaskrupicka.cz>\r\n";
+    $headers .= 'From: ' . $mailFrom . "\r\n";
     $headers .= "Reply-To: {$customerEmail}\r\n";
 
     $subjectToOwner = "Nová objednávka kimči (" . number_format($grandTotal, 0, '', ' ') . " Kč) od {$fullName}";
@@ -180,7 +185,7 @@ try {
         $response['message'] = 'Objednávka byla úspěšně odeslána!';
     } else {
         error_log("Selhalo odeslání e-mailu pro objednávku od: " . $customerEmail);
-        throw new Exception('E-maily se nepodařilo odeslat. Zkus to prosím později nebo mě kontaktuj na čísle 777 367 942.');
+        throw new Exception('E-maily se nepodařilo odeslat. Zkus to prosím později nebo mě kontaktuj na čísle ' . $supportPhone . '.');
     }
 
 } catch (Exception $e) {

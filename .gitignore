@@ -1,0 +1,13 @@
+# Lokální přístup k databázi a tajné údaje
+/db.php
+
+# Fotogalerie na webu (nahraj zvlášť na hosting / drž mimo veřejný Git)
+/foto*-full.jpg
+/foto*-thumb.jpg
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+.DS_Store

@@ -3,9 +3,7 @@
 session_start();
 require 'db.php';
 
-// === KONFIGURACE ===
-$adminPassword = 'jancikimci'; // <--- ZMĚŇ SI HESLO!
-// ===================
+// Heslo administrátora je v db.php ($adminPassword).
 
 // Odhlášení
 if (isset($_GET['logout'])) {
