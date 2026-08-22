@@ -22,6 +22,7 @@ jobs:
           server-dir: ${{ secrets.FTP_SERVER_DIR }}
           exclude: |
             **/.git*
+            **/.git*/**
             **/.github/**
             db.example.php
             README.md
